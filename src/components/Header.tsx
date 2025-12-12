@@ -6,11 +6,11 @@ import logo from "../assets/logo.png";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Areas", href: "/#areas" },
+  { label: "Services", href: "/services" },
+  { label: "Areas", href: "/areas" },
   { label: "Resources", href: "/resources" },
-  { label: "Contact", href: "/#contact" },
+  { label: "FAQs", href: "/faq" },
+  { label: "About", href: "/about" },
 ];
 
 export function Header() {

@@ -10,11 +10,11 @@ const footerLinks = {
     { label: "Aged Care Services", href: "/services" },
   ],
   company: [
-    { label: "About Us", href: "/about" },
-    { label: "Our Team", href: "/our-team" },
-    { label: "Service Areas", href: "/#areas" },
+    { label: "Services", href: "/services" },
+    { label: "Areas", href: "/areas" },
+    { label: "Resources", href: "/resources" },
     { label: "FAQs", href: "/faq" },
-    { label: "Contact", href: "/contact" },
+    { label: "About", href: "/about" },
   ],
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
