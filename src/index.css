@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Dental on Wheels Design System
+  Warm, friendly, approachable, educational, trustworthy
+  Inspired by nanabreadperth.com aesthetic
+*/
+
+@layer base {
+  :root {
+    /* Warm cream background - inviting and clean */
+    --background: 40 33% 97%;
+    --foreground: 220 25% 20%;
+
+    /* Cards - slightly warmer white */
+    --card: 40 40% 99%;
+    --card-foreground: 220 25% 20%;
+
+    --popover: 40 40% 99%;
+    --popover-foreground: 220 25% 20%;
+
+    /* Primary - Logo Pink */
+    --primary: 327 100% 72%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 327 100% 94%;
+    --primary-glow: 327 100% 78%;
+
+    /* Secondary - Logo Blue */
+    --secondary: 205 100% 81%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 205 100% 94%;
+
+    /* Accent - Soft teal for trust indicators */
+    --accent: 170 50% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Muted tones */
+    --muted: 40 20% 92%;
+    --muted-foreground: 220 15% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 25% 88%;
+    --input: 40 25% 88%;
+    --ring: 327 100% 72%;
+
+    --radius: 1rem;
+
+    /* Custom properties for this design */
+    --gradient-warm: linear-gradient(135deg, hsl(var(--primary-light)), hsl(var(--secondary-light)));
+    --gradient-hero: linear-gradient(180deg, hsl(40 33% 97%) 0%, hsl(40 40% 94%) 100%);
+    --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+    --shadow-card: 0 8px 30px -8px hsl(220 25% 20% / 0.08);
+
+    /* Sidebar - keeping defaults */
+    --sidebar-background: 40 33% 97%;
+    --sidebar-foreground: 220 25% 20%;
+    --sidebar-primary: 327 100% 72%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 20% 92%;
+    --sidebar-accent-foreground: 220 25% 20%;
+    --sidebar-border: 40 25% 88%;
+    --sidebar-ring: 327 100% 72%;
+  }
+
+  .dark {
+    --background: 220 25% 10%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 327 100% 70%;
+    --primary-foreground: 220 25% 10%;
+    --primary-light: 327 60% 25%;
+    --primary-glow: 327 100% 60%;
+
+    --secondary: 205 100% 70%;
+    --secondary-foreground: 220 25% 10%;
+    --secondary-light: 205 50% 25%;
+
+    --accent: 170 50% 50%;
+    --accent-foreground: 220 25% 10%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 40 15% 60%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 327 100% 70%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 327 100% 70%;
+    --sidebar-primary-foreground: 220 25% 10%;
+    --sidebar-accent: 220 20% 18%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 327 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+
+  .container-content {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .blob-shape {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  .blob-shape-alt {
+    border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+
+  .animate-blob {
+    animation: blob 8s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes blob {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+  }
+}
