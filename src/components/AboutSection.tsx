@@ -12,6 +12,7 @@ export function AboutSection() {
               {/* Decorative elements */}
               <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary-light rounded-full blur-xl opacity-60" />
               <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-secondary-light rounded-full blur-xl opacity-60" />
+              <div className="absolute top-1/2 -left-6 w-20 h-20 bg-brand-green-light rounded-full blur-xl opacity-50" />
               
               {/* Main image */}
               <img

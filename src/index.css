@@ -10,15 +10,17 @@
 
 @layer base {
   :root {
-    /* Warm cream background - inviting and clean */
-    --background: 40 33% 97%;
+    /* Brand blue background - chosen to replace white and create more colorful presence
+       This is the exact blue from the logo (hsl(205 100% 81%))
+       Adjust intensity by modifying the lightness value (currently 81%) */
+    --background: 205 100% 81%;
     --foreground: 220 25% 20%;
 
-    /* Cards - slightly warmer white */
-    --card: 40 40% 99%;
+    /* Cards - white for contrast and readability */
+    --card: 0 0% 100%;
     --card-foreground: 220 25% 20%;
 
-    --popover: 40 40% 99%;
+    --popover: 0 0% 100%;
     --popover-foreground: 220 25% 20%;
 
     /* Primary - Logo Pink */
@@ -36,33 +38,41 @@
     --accent: 170 50% 45%;
     --accent-foreground: 0 0% 100%;
 
-    /* Muted tones */
-    --muted: 40 20% 92%;
+    /* Brand Yellow - from poster assets */
+    --brand-yellow: 45 100% 70%;
+    --brand-yellow-light: 45 100% 85%;
+
+    /* Brand Green - from poster assets */
+    --brand-green: 85 50% 65%;
+    --brand-green-light: 85 50% 80%;
+
+    /* Muted tones - adjusted for blue background */
+    --muted: 205 50% 90%;
     --muted-foreground: 220 15% 45%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 25% 88%;
-    --input: 40 25% 88%;
+    --border: 205 40% 70%;
+    --input: 0 0% 100%;
     --ring: 327 100% 72%;
 
     --radius: 1rem;
 
     /* Custom properties for this design */
     --gradient-warm: linear-gradient(135deg, hsl(var(--primary-light)), hsl(var(--secondary-light)));
-    --gradient-hero: linear-gradient(180deg, hsl(40 33% 97%) 0%, hsl(40 40% 94%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(205 100% 81%) 0%, hsl(205 100% 75%) 100%);
     --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.15);
     --shadow-card: 0 8px 30px -8px hsl(220 25% 20% / 0.08);
 
-    /* Sidebar - keeping defaults */
-    --sidebar-background: 40 33% 97%;
+    /* Sidebar - updated for blue theme */
+    --sidebar-background: 205 100% 81%;
     --sidebar-foreground: 220 25% 20%;
     --sidebar-primary: 327 100% 72%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 40 20% 92%;
+    --sidebar-accent: 205 50% 90%;
     --sidebar-accent-foreground: 220 25% 20%;
-    --sidebar-border: 40 25% 88%;
+    --sidebar-border: 205 40% 70%;
     --sidebar-ring: 327 100% 72%;
   }
 
@@ -118,8 +128,33 @@
     @apply bg-background text-foreground font-body antialiased;
   }
 
+  /* Custom cursor uses clean tooth-only asset (no grey background) for visual consistency.
+     Asset: src/assets/tooth-cursor-clean-32.png
+     To swap: replace the asset path below or remove these cursor rules. */
+  html, body {
+    cursor: url("./assets/tooth-cursor-clean-32.png") 16 16, auto;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-display font-bold tracking-tight;
+  }
+  
+  /* Ensure pointer cursor on interactive elements */
+  button, a, input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"], select {
+    cursor: url("./assets/tooth-cursor-clean-32.png") 16 16, pointer;
+  }
+
+  /* Keep text caret for text entry controls */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="search"],
+  input[type="url"],
+  input[type="number"],
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
   }
 }
 

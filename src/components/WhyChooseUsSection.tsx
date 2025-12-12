@@ -50,6 +50,7 @@ export function WhyChooseUsSection() {
     <section className="section-padding bg-card relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary-light rounded-full blur-3xl opacity-30 translate-y-1/2 -translate-x-1/2" />
+      <div className="absolute top-1/3 right-0 w-64 h-64 bg-brand-yellow-light rounded-full blur-3xl opacity-25 translate-x-1/2" />
       
       <div className="container-content relative">
         {/* Header */}

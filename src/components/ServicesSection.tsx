@@ -39,6 +39,7 @@ export function ServicesSection() {
     <section id="services" className="section-padding relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary-light rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-1/4 left-0 w-72 h-72 bg-brand-green-light rounded-full blur-3xl opacity-25 -translate-x-1/2" />
       
       <div className="container-content relative">
         {/* Header */}
@@ -64,7 +65,7 @@ export function ServicesSection() {
               className="group bg-card rounded-2xl p-6 shadow-card hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-border/50"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-light to-secondary-light flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-light to-secondary-light flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                 <service.icon className="w-7 h-7 text-primary" />
               </div>
               <h3 className="text-xl font-display font-bold text-foreground mb-2">
@@ -78,7 +79,7 @@ export function ServicesSection() {
         </div>
 
         {/* Equipment showcase */}
-        <div className="mt-16 grid lg:grid-cols-2 gap-8 items-center bg-muted rounded-3xl p-8 lg:p-12">
+        <div className="mt-16 grid lg:grid-cols-2 gap-8 items-center bg-card rounded-3xl p-8 lg:p-12 border-2 border-brand-yellow/30">
           <div className="space-y-4">
             <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground">
               Fun, Free Oral Health Education for Children

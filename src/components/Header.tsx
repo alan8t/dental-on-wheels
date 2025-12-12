@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Phone, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import logo from "../assets/logo.png";
 
 const navLinks = [
@@ -15,13 +15,35 @@ const navLinks = [
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Header background opacity values (top vs scrolled). Tweak these to adjust subtlety.
+  const headerBgTop = "bg-card/55";
+  const headerBgScrolled = "bg-card/75";
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border/50">
-      <div className="container-content flex items-center justify-between h-16 md:h-20 px-4 md:px-8">
+    /* Header uses a semi-transparent background for a lighter, less intrusive feel.
+       Opacity is slightly higher after scrolling (see values above). */
+    <header
+      className={
+        "fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-border/30 " +
+        (isScrolled ? headerBgScrolled : headerBgTop)
+      }
+    >
+      <div className="container-content flex items-center justify-between h-32 md:h-40 px-4 md:px-8">
         {/* Logo */}
         <a href="/" className="flex items-center gap-2">
-          <img src={logo} alt="Dental on Wheels Logo" className="h-12 w-auto" />
+          {/* Logo-safe wrapper: always transparent (no border/shadow) to prevent background bleed in header refinements */}
+          <span className="inline-flex bg-transparent border-0 shadow-none rounded-full overflow-hidden h-28 md:h-36 [&>img]:h-full [&>img]:w-auto">
+            <img src={logo} alt="Dental on Wheels Logo" />
+          </span>
           <span className="font-display font-bold text-lg md:text-xl text-foreground">
             {siteConfig.name}
           </span>

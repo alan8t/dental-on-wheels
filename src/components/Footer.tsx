@@ -45,13 +45,13 @@ export function Footer() {
               comfort of your home.
             </p>
             <div className="flex gap-4">
-              <a href="/work-in-progress" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <a href="/work-in-progress" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-primary hover:scale-110 transition-all">
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href="/work-in-progress" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <a href="/work-in-progress" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-secondary hover:scale-110 transition-all">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="/work-in-progress" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <a href="/work-in-progress" className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-brand-yellow hover:scale-110 transition-all">
                 <Linkedin className="w-5 h-5" />
               </a>
             </div>

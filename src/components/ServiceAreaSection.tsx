@@ -45,7 +45,7 @@ export function ServiceAreaSection() {
 
           {/* Map placeholder */}
           <div className="relative">
-            <div className="aspect-square bg-muted rounded-3xl flex items-center justify-center overflow-hidden">
+            <div className="aspect-square bg-card rounded-3xl flex items-center justify-center overflow-hidden border-2 border-brand-green/30">
               {/* Decorative map-like background */}
               <div className="absolute inset-0 opacity-20">
                 <div className="absolute top-1/4 left-1/4 w-4 h-4 rounded-full bg-primary animate-pulse" />
