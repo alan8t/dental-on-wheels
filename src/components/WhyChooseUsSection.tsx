@@ -47,22 +47,23 @@ const colorClasses = {
 
 export function WhyChooseUsSection() {
   return (
-    <section className="section-padding bg-card relative overflow-hidden">
+    <section className="section-padding text-primary-foreground relative overflow-hidden">
+      <div className="absolute inset-0 bg-primary z-0" />
       {/* Background decoration */}
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary-light rounded-full blur-3xl opacity-30 translate-y-1/2 -translate-x-1/2" />
-      <div className="absolute top-1/3 right-0 w-64 h-64 bg-brand-yellow-light rounded-full blur-3xl opacity-25 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary-light rounded-full blur-3xl opacity-30 translate-y-1/2 -translate-x-1/2 z-0" />
+      <div className="absolute top-1/3 right-0 w-64 h-64 bg-brand-yellow-light rounded-full blur-3xl opacity-25 translate-x-1/2 z-0" />
       
-      <div className="container-content relative">
+      <div className="container-content relative z-20">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 bg-secondary-light px-4 py-2 rounded-full mb-6">
-            <span className="text-sm font-semibold text-secondary">Why Choose Us</span>
+          <div className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full mb-6">
+            <span className="text-sm font-semibold text-primary-foreground">Why Choose Us</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-primary-foreground mb-6">
             The Smarter Way to
-            <span className="text-secondary"> Visit the Dentist</span>
+            <span className="text-primary-foreground"> Visit the Dentist</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-primary-foreground/90">
             We're changing the way people think about dental care – making it accessible, 
             convenient, and stress-free.
           </p>
@@ -79,10 +80,10 @@ export function WhyChooseUsSection() {
                 <reason.icon className="w-7 h-7" />
               </div>
               <div>
-                <h3 className="text-xl font-display font-bold text-foreground mb-2">
+                <h3 className="text-xl font-display font-bold text-primary-foreground mb-2">
                   {reason.title}
                 </h3>
-                <p className="text-muted-foreground">
+                <p className="text-primary-foreground/90">
                   {reason.description}
                 </p>
               </div>

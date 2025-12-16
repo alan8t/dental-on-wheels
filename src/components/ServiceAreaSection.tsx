@@ -3,25 +3,26 @@ import { MapPin, CheckCircle } from "lucide-react";
 
 export function ServiceAreaSection() {
   return (
-    <section id="areas" className="section-padding relative overflow-hidden">
+    <section id="areas" className="section-padding relative overflow-hidden text-secondary-foreground">
+      <div className="absolute inset-0 bg-secondary z-0" />
       {/* Background decoration */}
-      <div className="absolute top-1/2 left-1/2 w-[600px] h-[600px] bg-gradient-to-br from-primary-light to-secondary-light rounded-full blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute top-1/2 left-1/2 w-[600px] h-[600px] bg-gradient-to-br from-primary-light to-secondary-light rounded-full blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2 z-0" />
       
-      <div className="container-content relative">
+      <div className="container-content relative z-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Content */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 bg-primary-light px-4 py-2 rounded-full">
+            <div className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
               <MapPin className="w-4 h-4 text-primary" />
-              <span className="text-sm font-semibold text-primary">Service Areas</span>
+              <span className="text-sm font-semibold text-secondary-foreground">Service Areas</span>
             </div>
 
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-secondary-foreground leading-tight">
               Bringing Smiles Across
               <span className="text-primary"> Greater Perth</span>
             </h2>
 
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-secondary-foreground/90">
               We currently service a wide area throughout the Perth metropolitan region and 
               surrounding suburbs. If your area isn't listed, get in touch – we may still be 
               able to help!
@@ -32,13 +33,13 @@ export function ServiceAreaSection() {
               {siteConfig.serviceAreas.map((area) => (
                 <div key={area} className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-primary shrink-0" />
-                  <span className="font-medium text-foreground">{area}</span>
+                  <span className="font-medium text-secondary-foreground">{area}</span>
                 </div>
               ))}
             </div>
 
-            <p className="text-muted-foreground pt-4">
-              <strong className="text-foreground">Don't see your area?</strong> Contact us to 
+            <p className="text-secondary-foreground/90 pt-4">
+              <strong className="text-secondary-foreground">Don't see your area?</strong> Contact us to 
               check if we can service your location.
             </p>
           </div>

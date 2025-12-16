@@ -1,9 +1,15 @@
 import { useEffect, useRef } from "react";
-import pinkToothBrush from "@/assets/decor/pink tooth brush.png";
-import blueToothBrush from "@/assets/decor/blue tooth brush.png";
 import pinkDentalPastel from "@/assets/decor/pink dental pastel.png";
+import greenToothBrush from "@/assets/decor/green tooth brush.png";
+import yellowToothBrush from "@/assets/decor/yellow tooth brush.png";
 
-const ASSETS = [pinkToothBrush, blueToothBrush, pinkDentalPastel];
+function shuffle<T>(arr: T[]): T[] {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 function randomRange(min: number, max: number): number {
   return Math.random() * (max - min) + min;
@@ -11,15 +17,31 @@ function randomRange(min: number, max: number): number {
 
 export function FloatingDecor() {
   const cleanupRef = useRef<(() => void) | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     // Prevent double-initialization in StrictMode
     if (cleanupRef.current) return;
 
+    const inner = innerRef.current;
+    if (!inner) return;
+
     // Helper functions
-    const getElementCount = () => (window.innerWidth < 640 ? 6 : 12);
+    const getElementCount = () => (window.innerWidth < 640 ? 8 : 11);
+
+    const getAssetMix = () => {
+      const isMobile = window.innerWidth < 640;
+      const yellowCount = isMobile ? 5 : 6;
+      const greenCount = isMobile ? 1 : 2;
+      const pinkCount = isMobile ? 2 : 3;
+      return shuffle([
+        ...Array.from({ length: yellowCount }, () => yellowToothBrush),
+        ...Array.from({ length: greenCount }, () => greenToothBrush),
+        ...Array.from({ length: pinkCount }, () => pinkDentalPastel),
+      ]);
+    };
     
-    const createFloatingElement = (id: number) => {
+    const createFloatingElement = (id: number, assetMix: string[]) => {
       const isMobile = window.innerWidth < 640;
       const baseSize = isMobile ? randomRange(40, 70) : randomRange(60, 120);
       const speed = isMobile ? 0.15 : 0.25;
@@ -34,35 +56,15 @@ export function FloatingDecor() {
         rotationSpeed: randomRange(-0.3, 0.3) || 0.1,
         size: baseSize,
         opacity: randomRange(0.4, 0.6),
-        image: ASSETS[id % ASSETS.length],
+        image: assetMix[id % assetMix.length],
       };
     };
 
     // State
-    let elements = Array.from({ length: getElementCount() }, (_, i) => createFloatingElement(i));
+    let assetMix = getAssetMix();
+    let elements = Array.from({ length: getElementCount() }, (_, i) => createFloatingElement(i, assetMix));
     let animationFrameId = 0;
 
-    // Create container element outside React's DOM tree
-    const container = document.createElement("div");
-    container.id = "floating-decor-root";
-    container.style.cssText = `
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    `;
-    
-    const inner = document.createElement("div");
-    inner.style.cssText = "position: relative; width: 100%; height: 100%;";
-    container.appendChild(inner);
-    
-    // Insert at beginning of body
-    document.body.insertBefore(container, document.body.firstChild);
-    
     // Create image elements
     const createImageElements = () => {
       inner.innerHTML = "";
@@ -90,8 +92,19 @@ export function FloatingDecor() {
     // Handle resize
     const handleResize = () => {
       const newCount = getElementCount();
+      const newAssetMix = getAssetMix();
       if (elements.length !== newCount) {
-        elements = Array.from({ length: newCount }, (_, i) => createFloatingElement(i));
+        assetMix = newAssetMix;
+        elements = Array.from({ length: newCount }, (_, i) => createFloatingElement(i, assetMix));
+        createImageElements();
+        return;
+      }
+
+      const sameMix =
+        newAssetMix.length === assetMix.length && newAssetMix.every((v, i) => v === assetMix[i]);
+      if (!sameMix) {
+        assetMix = newAssetMix;
+        elements = elements.map((el, i) => ({ ...el, image: assetMix[i % assetMix.length] }));
         createImageElements();
       }
     };
@@ -132,9 +145,7 @@ export function FloatingDecor() {
     cleanupRef.current = () => {
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationFrameId);
-      if (container.parentNode) {
-        container.parentNode.removeChild(container);
-      }
+      inner.innerHTML = "";
       cleanupRef.current = null;
     };
 
@@ -145,5 +156,21 @@ export function FloatingDecor() {
     };
   }, []);
 
-  return null;
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100vw",
+        height: "100vh",
+        overflow: "hidden",
+        pointerEvents: "none",
+        zIndex: 5,
+      }}
+    >
+      <div ref={innerRef} style={{ position: "relative", width: "100%", height: "100%" }} />
+    </div>
+  );
 }

@@ -5,36 +5,37 @@ import heroImage from "@/assets/hero-dental-van.jpg";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden text-secondary-foreground">
+      <div className="absolute inset-0 bg-secondary z-0" />
       {/* Background decorative elements */}
-      <div className="absolute inset-0 -z-10">
+      <div className="absolute inset-0 z-0">
         <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-primary-light rounded-full blur-3xl opacity-40 animate-blob" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary-light rounded-full blur-3xl opacity-40 animate-blob" style={{ animationDelay: '2s' }} />
         <div className="absolute top-1/2 left-1/4 w-[300px] h-[300px] bg-brand-yellow-light rounded-full blur-3xl opacity-30 animate-blob" style={{ animationDelay: '4s' }} />
       </div>
 
-      <div className="container-content section-padding">
+      <div className="container-content section-padding relative z-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Content */}
           <div className="space-y-8 text-center lg:text-left">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-primary-light px-4 py-2 rounded-full animate-fade-in">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-semibold text-primary">Mobile Dental Care</span>
+              <Sparkles className="w-4 h-4 text-brand-green" />
+              <span className="text-sm font-semibold text-secondary-foreground">Mobile Dental Care</span>
             </div>
 
             {/* Headline */}
             <h1 
-              className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground leading-tight opacity-0 animate-fade-in-up"
+              className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-secondary-foreground leading-tight opacity-0 animate-fade-in-up"
               style={{ animationDelay: '0.1s' }}
             >
               {siteConfig.tagline.split(',')[0]},
-              <span className="text-primary block">{siteConfig.tagline.split(',')[1] || "delivered to your door"}</span>
+              <span className="text-brand-green block">{siteConfig.tagline.split(',')[1] || "delivered to your door"}</span>
             </h1>
 
             {/* Sub-headline */}
             <p 
-              className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 opacity-0 animate-fade-in-up"
+              className="text-lg md:text-xl text-secondary-foreground/90 max-w-xl mx-auto lg:mx-0 opacity-0 animate-fade-in-up"
               style={{ animationDelay: '0.2s' }}
             >
               {siteConfig.description}
@@ -71,8 +72,8 @@ export function HeroSection() {
                     </div>
                   ))}
                 </div>
-                <span className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">500+</strong> Happy Patients
+                <span className="text-sm text-secondary-foreground/90">
+                  <strong className="text-secondary-foreground">500+</strong> Happy Patients
                 </span>
               </div>
             </div>

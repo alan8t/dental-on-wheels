@@ -3,8 +3,9 @@ import aboutImage from "@/assets/about-dentist.jpg";
 
 export function AboutSection() {
   return (
-    <section id="about" className="section-padding bg-card">
-      <div className="container-content">
+    <section id="about" className="section-padding relative overflow-hidden text-secondary-foreground">
+      <div className="absolute inset-0 bg-secondary z-0" />
+      <div className="container-content relative z-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Image */}
           <div className="relative order-2 lg:order-1">
@@ -31,22 +32,22 @@ export function AboutSection() {
 
           {/* Content */}
           <div className="space-y-6 order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 bg-secondary-light px-4 py-2 rounded-full">
-              <span className="text-sm font-semibold text-secondary">About Us</span>
+            <div className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
+              <span className="text-sm font-semibold text-secondary-foreground">About Us</span>
             </div>
 
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-secondary-foreground leading-tight">
               Quality Dental Care,
-              <span className="text-secondary"> Wherever You Are</span>
+              <span className="text-secondary-foreground"> Wherever You Are</span>
             </h2>
 
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-secondary-foreground/90">
               At {siteConfig.name}, we believe everyone deserves access to quality dental care. 
               That's why we bring the dentist to you – whether you're at home, in your office, 
               or in a care facility.
             </p>
 
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-secondary-foreground/90">
               Our fully-equipped mobile dental clinic provides the same high-quality care you'd 
               expect from a traditional dental office, in a setting that's comfortable and 
               convenient for you.
@@ -55,11 +56,11 @@ export function AboutSection() {
             <div className="grid grid-cols-2 gap-6 pt-4">
               <div className="space-y-2">
                 <p className="text-3xl font-bold font-display text-primary">500+</p>
-                <p className="text-muted-foreground">Happy Patients</p>
+                <p className="text-secondary-foreground/90">Happy Patients</p>
               </div>
               <div className="space-y-2">
                 <p className="text-3xl font-bold font-display text-secondary">100%</p>
-                <p className="text-muted-foreground">Satisfaction Rate</p>
+                <p className="text-secondary-foreground/90">Satisfaction Rate</p>
               </div>
             </div>
           </div>

@@ -10,10 +10,8 @@
 
 @layer base {
   :root {
-    /* Brand blue background - chosen to replace white and create more colorful presence
-       This is the exact blue from the logo (hsl(205 100% 81%))
-       Adjust intensity by modifying the lightness value (currently 81%) */
-    --background: 205 100% 81%;
+    /* Brand blue background (#5B83FF) */
+    --background: 225 100% 68%;
     --foreground: 220 25% 20%;
 
     /* Cards - white for contrast and readability */
@@ -23,28 +21,28 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 25% 20%;
 
-    /* Primary - Logo Pink */
-    --primary: 327 100% 72%;
+    /* Primary - Pink (#F881CA) */
+    --primary: 323 90% 74%;
     --primary-foreground: 0 0% 100%;
-    --primary-light: 327 100% 94%;
-    --primary-glow: 327 100% 78%;
+    --primary-light: 323 90% 92%;
+    --primary-glow: 323 90% 78%;
 
-    /* Secondary - Logo Blue */
-    --secondary: 205 100% 81%;
+    /* Secondary - Blue (#5B83FF) */
+    --secondary: 225 100% 68%;
     --secondary-foreground: 0 0% 100%;
-    --secondary-light: 205 100% 94%;
+    --secondary-light: 225 100% 92%;
 
     /* Accent - Soft teal for trust indicators */
     --accent: 170 50% 45%;
     --accent-foreground: 0 0% 100%;
 
-    /* Brand Yellow - from poster assets */
-    --brand-yellow: 45 100% 70%;
-    --brand-yellow-light: 45 100% 85%;
+    /* Brand Yellow (#FED74C) */
+    --brand-yellow: 47 99% 65%;
+    --brand-yellow-light: 47 99% 82%;
 
-    /* Brand Green - from poster assets */
-    --brand-green: 85 50% 65%;
-    --brand-green-light: 85 50% 80%;
+    /* Brand Green (#9CFF2E) */
+    --brand-green: 88 100% 59%;
+    --brand-green-light: 88 100% 82%;
 
     /* Muted tones - adjusted for blue background */
     --muted: 205 50% 90%;
@@ -132,7 +130,7 @@
      Asset: src/assets/tooth-cursor-clean-32.png
      To swap: replace the asset path below or remove these cursor rules. */
   html, body {
-    cursor: url("./assets/tooth-cursor-clean-32.png") 16 16, auto;
+    cursor: url("./assets/Cursor-clean-32.png") 16 16, auto;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -141,7 +139,7 @@
   
   /* Ensure pointer cursor on interactive elements */
   button, a, input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"], select {
-    cursor: url("./assets/tooth-cursor-clean-32.png") 16 16, pointer;
+    cursor: url("./assets/Cursor-clean-32.png") 16 16, pointer;
   }
 
   /* Keep text caret for text entry controls */

@@ -36,22 +36,23 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="section-padding relative overflow-hidden">
+    <section id="services" className="section-padding relative overflow-hidden text-primary-foreground">
+      <div className="absolute inset-0 bg-primary z-0" />
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-light rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-1/4 left-0 w-72 h-72 bg-brand-green-light rounded-full blur-3xl opacity-25 -translate-x-1/2" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-light rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/2 z-0" />
+      <div className="absolute bottom-1/4 left-0 w-72 h-72 bg-brand-green-light rounded-full blur-3xl opacity-25 -translate-x-1/2 z-0" />
       
-      <div className="container-content relative">
+      <div className="container-content relative z-20">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 bg-primary-light px-4 py-2 rounded-full mb-6">
-            <span className="text-sm font-semibold text-primary">Our Services</span>
+          <div className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full mb-6">
+            <span className="text-sm font-semibold text-primary-foreground">Our Services</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-primary-foreground mb-6">
             Comprehensive Dental Care,
-            <span className="text-primary"> Delivered to You</span>
+            <span className="text-primary-foreground"> Delivered to You</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-primary-foreground/90">
             From routine check-ups to specialised care, we bring a full range of dental services 
             right to your doorstep.
           </p>

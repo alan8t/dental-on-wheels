@@ -4,12 +4,13 @@ import { Phone, Mail, ArrowRight } from "lucide-react";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="section-padding bg-gradient-to-br from-primary to-primary-glow relative overflow-hidden">
+    <section id="contact" className="section-padding text-primary-foreground relative overflow-hidden">
+      <div className="absolute inset-0 bg-primary z-0" />
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full blur-3xl" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl z-0" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full blur-3xl z-0" />
       
-      <div className="container-content relative">
+      <div className="container-content relative z-20">
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
             <span className="text-sm font-semibold text-primary-foreground">Get In Touch</span>
